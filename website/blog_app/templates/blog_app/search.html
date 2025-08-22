@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Results of search
+{% endblock %}
+
+{% block content %}
+<section class='mt-5'>
+    <div class="text-center fs-2 mb-5">
+        Results of search: 
+        <b>"{{ query }}"</b>
+        Finded: <b>{{ total_products }}</b>
+        
+    </div>
+
+    <div class="row">
+        {% for product in products %}
+            {% include './components/_kartochka.html' %}
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-center">
+    <a href="/" class="btn btn-primary mt-3">Continue shopping</a>
+    </div>
+
+</section>
+{% endblock %}

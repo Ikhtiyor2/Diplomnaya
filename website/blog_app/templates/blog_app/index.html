@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero-section hero-slide d-flex justify-content-center align-items-center">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-8 col-12 text-center mx-auto">
+                            <div class="hero-section-text">
+                                <small class="section-small-title">Welcome to Moso Interior <i class="hero-icon bi-house"></i></small>
+
+                                <h1 class="hero-title text-white mt-2 mb-4">Decorate a beautiful interior for your space</h1>
+
+
+
+                                <form class="custom-form hero-form" role="search" method="get" action="{% url 'search' %}">
+                                    <div class="row">
+                                        <div class="col-lg-10 col-md-6 col-12">
+                                            <div class="input-group align-items-center">
+                                                <label for="product-name" class="me-2">Product</label>
+                                                <input type="search" id="product-name" name="q" 
+                                                    class="form-control" 
+                                                    placeholder="Bathroom, Living Room..." 
+                                                    aria-label="Search">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-2 col-md-6 col-12">
+                                            <button type="submit" class="form-control btn btn-primary">Search</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section> 
+
+
+
+
+
+
+
+<section class="mb-4 container-fluid">
+    <h2 class="text-center mb-4">Products</h2>
+
+    <div class="row">
+        {% for product in products %}
+            {% include './components/_kartochka.html' %}
+        {% endfor %}
+    </div>
+    {% include 'components/_pagination.html' %}
+</section>
+{% endblock content %}

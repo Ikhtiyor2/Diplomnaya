@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}
+Товары
+{% endblock %}
+
+{% block content %}
+<div class="row mt-5 mb-5">
+    <div class="col-2">
+        <ul class="list-group">
+            {% for category in categories %}
+            <li class="list-group-item">
+
+                <a href="?category={{ category.slug }}">{{ category.name }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-10">
+        <div class="row">
+            {% for product in products %}
+            
+                {% include './components/_kartochka.html' %}
+            
+            {% endfor %}
+        </div>
+        {% include 'components/_pagination.html' %}
+    </div>
+</div>
+{% endblock %}

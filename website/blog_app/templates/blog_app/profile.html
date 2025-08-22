@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card shadow-lg rounded-3">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">User Profile</h5>
+      </div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item">
+            <strong>Name:</strong> {{ request.user.first_name }}
+          </li>
+          <li class="list-group-item">
+            <strong>Username:</strong> {{ request.user.username }}
+          </li>
+          <li class="list-group-item">
+            <strong>E-mail:</strong> {{ request.user.email }}
+          </li>
+          <li class="list-group-item">
+            <strong>Date of Registration:</strong> {{ request.user.date_joined|date:"d.m.Y H:i" }}
+          </li>
+        </ul>
+        <a href="{% url 'logout' %}" class="btn btn-danger w-100">Log out of the system</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

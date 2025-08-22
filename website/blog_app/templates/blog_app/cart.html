@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="ms-3">
+<h2 class="my-4">Your Cart</h2>
+
+{% if items %}
+    <ul class="list-group mb-3">
+        {% for item in items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-4">
+                    {% if item.product.preview %}
+                        <img src="{{ item.product.preview.url }}" width="80" height="80" class="img-thumbnail">
+                    {% else %}
+                        <img src="{% static 'images/no-image.png' %}" width="80" height="80" class="img-thumbnail">
+                    {% endif %}
+
+                    <div>
+                        <h5>{{ item.product.title }}</h5>
+                        <p>Price: ${{ item.product.price }} × {{ item.quantity }} = <strong>{{ item.total_price }} </strong></p>
+
+                        <!-- Кнопки управления -->
+                        <div class="d-flex align-items-center gap-2">
+                            <a href="{% url 'update_cart_item' item.product.pk 'decrement' %}" class="btn btn-sm btn-outline-danger">−</a>
+                            <span>{{ item.quantity }}</span>
+                            <a href="{% url 'update_cart_item' item.product.pk 'increment' %}" class="btn btn-sm btn-outline-success">+</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <h5>Total: ${{ total }}</h5>
+{% else %}
+    <p>The cart is empty.</p>
+{% endif %}
+
+<a href="/" class="btn btn-primary mt-3">Continue shopping</a>
+</div>
+{% endblock %}
